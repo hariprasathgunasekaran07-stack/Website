@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | Sign Up | Register</title>
+  <!-- Main CSS Link -->
+  <link rel="stylesheet" href="style.css">
+  <!-- FontAwesome for Lock Icons -->
+  <link rel="stylesheet" href="https://cloudflare.com">
+</head>
+<body>
+
+  <!-- Floating Background Elements -->
+  <div class="background">
+      <!-- Bubbles List -->
+      <ul class="bubbles">
+          <li></li><li></li><li></li><li></li><li></li>
+          <li></li><li></li><li></li><li></li><li></li>
+      </ul>
+      <!-- Hearts List -->
+      <ul class="hearts">
+          <li>ðŸ’™</li><li>ðŸ’™</li><li>ðŸ’™</li><li>ðŸ’™</li><li>ðŸ’™</li>
+          <li>ðŸ’™</li><li>ðŸ’™</li><li>ðŸ’™</li><li>ðŸ’™</li><li>ðŸ’™</li>
+      </ul>
+  </div>
+
+  <!-- Central Form Window Card -->
+  <div class="form-container">
+      
+      <!-- 1. LOGIN FORM -->
+      <form id="loginForm" class="form-box active">
+          <h2>Login</h2>
+          <div class="input-group">
+              <label>Email</label>
+              <input type="email" placeholder="Enter your email" required>
+          </div>
+          <div class="input-group">
+              <label>Password</label>
+              <input type="password" placeholder="Enter your password" required>
+          </div>
+          <button type="submit" class="btn">Login</button>
+          <p>
+              Don't have an account? 
+              <span class="switch" onclick="showForm('signupForm')">Sign Up</span> | 
+              <span class="switch" onclick="showForm('registerForm')">Register</span>
+          </p>
+      </form>
+
+      <!-- 2. SIGN UP FORM -->
+      <form id="signupForm" class="form-box">
+          <h2>Sign Up</h2>
+          <div class="input-group">
+              <label>Full Name</label>
+              <input type="text" placeholder="Enter your full name" required>
+          </div>
+          <div class="input-group">
+              <label>Email</label>
+              <input type="email" placeholder="Enter your email" required>
+              <i class="fa-jelly-fill fa-regular fa-user"></i>
+          </div>
+          <div class="input-group">
+              <label>Password</label>
+              <input type="password" placeholder="Enter your password" required>
+              <i class="fa-solid fa-lock"></i>
+          </div>
+          <button type="submit" class="btn">Sign Up</button>
+          <p>
+              Already have an account? 
+              <span class="switch" onclick="showForm('loginForm')">Login</span> | 
+              <span class="switch" onclick="showForm('registerForm')">Register</span>
+          </p>
+      </form>
+
+      <!-- 3. REGISTER FORM -->
+      <form id="registerForm" class="form-box">
+          <h2>Register</h2>
+          <div class="input-group">
+              <label>Username</label>
+              <input type="text" placeholder="Choose a username" required>
+          </div>
+          <div class="input-group">
+              <label>Email</label>
+              <input type="email" placeholder="Enter your email" required>
+          </div>
+          <div class="input-group">
+              <label>Password</label>
+              <input type="password" placeholder="Create password" required>
+          </div>
+          <button type="submit" class="btn">Register</button>
+          <p>
+              Already have an account? 
+              <span class="switch" onclick="showForm('loginForm')">Login</span> | 
+              <span class="switch" onclick="showForm('signupForm')">Sign Up</span>
+          </p>
+      </form>
+  </div>
+
+  <!-- Interactive JavaScript Toggle Logic -->
+  <script>
+      function showForm(formId) {
+          const forms = document.querySelectorAll('.form-box');
+          forms.forEach(form => form.classList.remove('active'));
+          document.getElementById(formId).classList.add('active');
+      }
+  </script>
+</body>
+</html>

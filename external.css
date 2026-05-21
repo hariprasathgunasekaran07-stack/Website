@@ -1,0 +1,42 @@
+p {
+    color: blueviolet;
+    font-size: 500px;
+    line-height: 2;
+}
+
+strong {
+    color: fuchsia;
+}
+
+em {
+    color: maroon;
+}
+
+ul {
+    color: black;
+    font-size: large;
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 
+                 'Lucida Grande', 'Lucida Sans Unicode', 
+                 Geneva, Verdana, sans-serif;
+}
+
+ol {
+    color: yellowgreen;
+    font-size: larger;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+
+h2 {
+    color: coral;
+    font-size: larger;
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 
+                 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+}
+
+h1 {
+    color: brown;
+    font-size: larger;
+}
+
+
+

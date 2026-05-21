@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Portal - Hariprasath G</title>
+    <style>
+        /* Global Reset and Theme Coloring */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #0f172a, #1e40af);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        /* Container Card */
+        .portal-container {
+            background: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            width: 100%;
+            max-width: 750px;
+            padding: 40px;
+        }
+
+        /* Screen Visibility Logic */
+        .form-screen {
+            display: none;
+        }
+        .form-screen.active {
+            display: block;
+        }
+
+        /* Header UI */
+        h2 {
+            text-align: center;
+            color: #1e293b;
+            margin-bottom: 6px;
+            font-size: 28px;
+        }
+        p.subtitle {
+            text-align: center;
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        /* Layout Grid for Profile Data */
+        .profile-layout {
+            display: grid;
+            grid-template-columns: 180px 1fr;
+            gap: 30px;
+            margin-bottom: 25px;
+        }
+
+        /* Professional Avatar Block */
+        .avatar-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .avatar-placeholder {
+            width: 160px;
+            height: 190px;
+            border-radius: 8px;
+            background: #e2e8f0;
+            border: 2px dashed #cbd5e1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #64748b;
+            font-size: 13px;
+            text-align: center;
+            padding: 10px;
+            font-weight: 500;
+            overflow: hidden;
+        }
+        .avatar-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Form Controls */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group.full-width {
+            grid-column: span 2;
+        }
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            color: #475569;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 14px;
+            outline: none;
+            color: #334155;
+            background-color: #ffffff;
+        }
+        textarea {
+            resize: none;
+            height: 75px;
+        }
+        input[readonly], textarea[readonly] {
+            background-color: #f8fafc;
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        /* File input upload wrapper */
+        .upload-row {
+            background: #f1f5f9;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px dashed #cbd5e1;
+            margin-top: 10px;
+        }
+
+        /* Buttons */
+        .btn {
+            width: 100%;
+            padding: 14px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: background 0.2s;
+        }
+        .btn:hover {
+            background: #1d4ed8;
+        }
+
+        .switch-text {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+            color: #475569;
+        }
+        .switch-text span {
+            color: #2563eb;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        /* Output Logger Grid */
+        .table-container {
+            margin-top: 30px;
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+        th, td {
+            border: 1px solid #e2e8f0;
+            padding: 12px;
+            text-align: left;
+            vertical-align: top;
+        }
+        th {
+            background-color: #f1f5f9;
+            color: #1e293b;
+            font-weight: 600;
+        }
+        tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+        .file-status {
+            color: #10b981;
+            font-weight: 600;
+        }
+        .logout-btn {
+            background: #ef4444;
+            margin-top: 25px;
+        }
+        .logout-btn:hover {
+            background: #dc2626;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="portal-container">
+        
+        <!-- SCREEN 1: SIGN IN / LOG IN -->
+        <div id="loginScreen" class="form-screen active">
+            <h2>Welcome Back</h2>
+            <p class="subtitle">Sign in to your professional student dashboard</p>
+            <form onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label>Registration Number</label>
+                    <input type="text" value="621324243031" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" value="password123" required>
+                </div>
+                <button type="submit" class="btn">Sign In</button>
+            </form>
+            <p class="switch-text">Don't have an account? <span onclick="switchScreen('registerScreen')">Register here</span></p>
+        </div>
+
+        <!-- SCREEN 2: REGISTRATION -->
+        <div id="registerScreen" class="form-screen">
+            <h2>Create Account</h2>
+            <p class="subtitle">Verify credentials for the administrative network</p>
+            <form onsubmit="handleRegister(event)">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" value="Hariprasath G" required>
+                </div>
+                <div class="form-group">
+                    <label>Registration Number</label>
+                    <input type="text" value="621324243031" required>
+                </div>
+                <div class="form-group">
+                    <label>Degree / Program</label>
+                    <input type="text" value="B.Tech(AI & DS)" required>
+                </div>
+                <button type="submit" class="btn">Register</button>
+            </form>
+            <p class="switch-text">Already registered? <span onclick="switchScreen('loginScreen')">Sign In here</span></p>
+        </div>
+
+        <!-- SCREEN 3: COMPREHENSIVE STUDENT DASHBOARD -->
+        <div id="dashboardScreen" class="form-screen">
+            <h2>Academic Profile System</h2>
+            <p class="subtitle">Verified Institutional Credentials & Verification Uploads</p>
+            
+            <form id="studentForm" onsubmit="handleUpload(event)">
+                <div class="profile-layout">
+                    
+                    <!-- Professional Photo Box -->
+                    <div class="avatar-box">
+                        <label>Profile Photo</label>
+                        <div class="avatar-placeholder">
+                            <!-- To display your actual photo, rename your image file to 'profile.jpg' and place it in the same folder -->
+                            <img src="profile.jpg" alt="Hariprasath G" onerror="this.style.display='none'; this.parentNode.innerText='Place your photo (profile.jpg) here';">
+                        </div>
+                    </div>
+
+                    <!-- Core Student Info Fields -->
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Name</label>
+                            <input type="text" id="studentName" value="Hariprasath G" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label>Reg No</label>
+                            <input type="text" id="rollNumber" value="621324243031" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label>Degree</label>
+                            <input type="text" id="studentCourse" value="B.Tech(AI & DS)" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label>Batch Range</label>
+                            <input type="text" id="studentBatch" value="2024-28" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label>CGPA / Percentage</label>
+                            <input type="text" id="studentMarks" value="8.40 CGPA" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label>Languages Spoken</label>
+                            <input type="text" id="studentLanguages" value="English, Tamil, Hindi" readonly>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Extended Skills and Professional Background Info -->
+                <div class="form-group">
+                    <label>Core Technical Skills</label>
+                    <input type="text" id="studentSkills" value="Java, Python, SQL" readonly>
+                </div>
+
+                <div class="form-group">
+                    <label>Professional Experience</label>
+                    <input type="text" id="studentExperience" value="Fresher (No prior corporate experience)" readonly>
+                </div>
+
+                <div class="form-group">
+                    <label>Academic Portfolio Projects</label>
+                    <textarea id="studentProjects" readonly>1. Customer Sentiment Analysis using Big Data, Python Libraries and Hadoop&#10;2. Student Website creation using HTML, CSS and JavaScript</textarea>
+                </div>
+
+                <!-- Interactive Resume Upload Control Section -->
+                <div class="upload-row">
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label style="color:#1e3a8a;">Select Resume to Upload (PDF/Word)</label>
+                        <input type="file" id="studentResume" accept=".pdf,.doc,.docx" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn">Submit & Verify Profile</button>
+            </form>
+
+            <!-- Real-time Status Verification Area -->
+            <div class="table-container">
+                <table id="studentTable">
+                    <thead>
+                        <tr>
+                            <th>Reg No.</th>
+                            <th>Credentials Verified</th>
+                            <th>Core Stack</th>
+                            <th>Document Tracked</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Log lines append dynamically here -->
+                    </tbody>
+                </table>
+            </div>
+
+            <button class="btn logout-btn" onclick="switchScreen('loginScreen')">Secure Sign Out</button>
+        </div>
+
+    </div>
+
+    <!-- Frontend Interactive Logic -->
+    <script>
+        function switchScreen(screenId) {
+            document.querySelectorAll('.form-screen').forEach(screen => {
+                screen.classList.remove('active');
+            });
+            document.getElementById(screenId).classList.add('active');
+        }
+
+        function handleLogin(event) {
+            event.preventDefault();
+            switchScreen('dashboardScreen');
+        }
+
+        function handleRegister(event) {
+            event.preventDefault();
+            alert('Registration Verified for Hariprasath G.');
+            switchScreen('loginScreen');
+        }
+
+        function handleUpload(event) {
+            event.preventDefault();
+
+            // Fetch metadata fields
+            const roll = document.getElementById('rollNumber').value;
+            const name = document.getElementById('studentName').value;
+            const course = document.getElementById('studentCourse').value;
+            const skills = document.getElementById('studentSkills').value;
+            
+            // Extract filename string properties
+            const resumeInput = document.getElementById('studentResume');
+            const fileName = resumeInput.files && resumeInput.files.length > 0 ? resumeInput.files.name : "File_Error.pdf";
+
+            // Target reporting output table body
+            const tableBody = document.getElementById('studentTable').getElementsByTagName('tbody')[0];
+            
+            // Clear prior entry logs to avoid stacking multiple duplicates
+            tableBody.innerHTML = "";
+            
+            const newRow = tableBody.insertRow();
+
+            // Structuring complex student background string data neatly into summary logs
+            newRow.insertCell(0).innerHTML = `<b>${roll}</b>`;
+            newRow.insertCell(1).innerHTML = `${name}<br><small style="color:#64748b;">${course}</small>`;
+            newRow.insertCell(2).innerText = skills;
+            
+            const fileCell = newRow.insertCell(3);
+            fileCell.innerHTML = `<span class="file-status">📄 ${fileName}</span><br><small style="color:#10b981; font-weight:600;">✓ Ready for review</small>`;
+
+            alert("Profile processing finalized successfully!");
+        }
+    </script>
+</body>
+</html>
