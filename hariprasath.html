@@ -1,0 +1,403 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Portal - Interactive Profile Management</title>
+    <style>
+        /* Global Reset and Theme Styling */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #0f172a, #1e40af);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+            background-color: skyblue;
+        }
+
+        /* Container Card */
+        .portal-container {
+            background: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            width: 100%;
+            max-width: 750px;
+            padding: 40px;
+        }
+
+        /* Screen Visibility Switching */
+        .form-screen {
+            display: none;
+        }
+        .form-screen.active {
+            display: block;
+        }
+
+        /* Header UI */
+        h2 {
+            text-align: center;
+            color: #1e293b;
+            margin-bottom: 6px;
+            font-size: 28px;
+        }
+        p.subtitle {
+            text-align: center;
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        /* Layout Grid for Profile Inputs */
+        .profile-layout {
+            display: grid;
+            grid-template-columns: 180px 1fr;
+            gap: 30px;
+            margin-bottom: 25px;
+        }
+
+        /* Professional Avatar Block */
+        .avatar-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .avatar-placeholder {
+            width: 160px;
+            height: 190px;
+            border-radius: 8px;
+            background: #e2e8f0;
+            border: 2px dashed #cbd5e1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #64748b;
+            font-size: 13px;
+            text-align: center;
+            padding: 10px;
+            font-weight: 500;
+            overflow: hidden;
+        }
+        .avatar-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Input Layout Controls */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            color: #475569;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 14px;
+            outline: none;
+            color: #334155;
+            background-color: #ffffff;
+            transition: border-color 0.2s;
+        }
+        input:focus, select:focus, textarea:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+        textarea {
+            resize: none;
+            height: 75px;
+        }
+
+        /* Highlight File Upload Container */
+        .upload-row {
+            background: #f1f5f9;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px dashed #cbd5e1;
+            margin-top: 10px;
+        }
+
+        /* Action Buttons */
+        .btn {
+            width: 100%;
+            padding: 14px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: background 0.2s;
+        }
+        .btn:hover {
+            background: #1d4ed8;
+        }
+
+        .switch-text {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+            color: #475569;
+        }
+        .switch-text span {
+            color: #2563eb;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        /* Dynamic Table Logs Grid */
+        .table-container {
+            margin-top: 30px;
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+        th, td {
+            border: 1px solid #e2e8f0;
+            padding: 12px;
+            text-align: left;
+            vertical-align: top;
+        }
+        th {
+            background-color: #f1f5f9;
+            color: #1e293b;
+            font-weight: 600;
+        }
+        tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+        .file-status {
+            color: #10b981;
+            font-weight: 600;
+        }
+        .logout-btn {
+            background: #ef4444;
+            margin-top: 25px;
+        }
+        .logout-btn:hover {
+            background: #dc2626;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="portal-container">
+        <div style="margin-bottom: 22px; text-align: center;">
+            <a href="student-dashboard.html" style="display: inline-block; padding: 12px 20px; background: #2563eb; color: #ffffff; border-radius: 999px; text-decoration: none; font-weight: 700; box-shadow: 0 12px 30px rgba(37, 99, 235, 0.25);">← Back to Student Dashboard</a>
+        </div>
+        <!-- SCREEN 1: SIGN IN / LOG IN -->
+        <div id="loginScreen" class="form-screen active">
+            <h2>Welcome Back</h2>
+            <p class="subtitle">Sign in to manage student profile fields</p>
+            <form onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label>Registration Number</label>
+                    <input type="text" value="621324243031" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" value="password123" required>
+                </div>
+                <button type="submit" class="btn">Sign In</button>
+            </form>
+            <p class="switch-text">Don't have an account? <span onclick="switchScreen('registerScreen')">Register here</span></p>
+        </div>
+
+        <!-- SCREEN 2: REGISTRATION -->
+        <div id="registerScreen" class="form-screen">
+            <h2>Create Account</h2>
+            <p class="subtitle">Join the student administration network</p>
+            <form onsubmit="handleRegister(event)">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" value="Hariprasath G" required>
+                </div>
+                <div class="form-group">
+                    <label>Registration Number</label>
+                    <input type="text" value="621324243031" required>
+                </div>
+                <button type="submit" class="btn">Register Account</button>
+            </form>
+            <p class="switch-text">Already registered? <span onclick="switchScreen('loginScreen')">Sign In here</span></p>
+        </div>
+
+        <!-- SCREEN 3: INTERACTIVE STUDENT DASHBOARD -->
+        <div id="dashboardScreen" class="form-screen">
+            <h2>Academic Profile System</h2>
+            <p class="subtitle">Type or edit credentials below to instantly update records on the portal</p>
+            
+            <form id="studentForm" onsubmit="handleUpload(event)">
+                <div class="profile-layout">
+                    
+                    <!-- Profile Photo Canvas Box -->
+                    <div class="avatar-box">
+                        <label>Profile Headshot</label>
+                        <div class="avatar-placeholder">
+                            <!-- To map your image file directly: name your picture 'profile.jpg' and drop it in the same directory -->
+                            <img src="WhatsApp Image 2026-05-21 at 9.58.54 AM.jpeg" alt="Hariprasath G" onerror="this.style.display='none'; this.parentNode.innerText='Place your photo (profile.jpg) here';">
+                        </div>
+                    </div>
+
+                    <!-- Editable Data Entry Fields -->
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Student Name</label>
+                            <input type="text" id="studentName" value="Hariprasath G" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Roll / Reg Number</label>
+                            <input type="text" id="rollNumber" value="621324243031" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Degree & Stream</label>
+                            <select id="studentCourse" required>
+                                <option value="B.Tech(AI & DS)" selected>B.Tech(AI & DS)</option>
+                                <option value="Computer Science">Computer Science</option>
+                                <option value="Information Technology">Information Technology</option>
+                                <option value="Business Administration">Business Administration</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Batch Range</label>
+                            <input type="text" id="studentBatch" value="2024-28">
+                        </div>
+                        <div class="form-group">
+                            <label>CGPA / Percentage</label>
+                            <input type="text" id="studentMarks" value="8.40">
+                        </div>
+                        <div class="form-group">
+                            <label>Spoken Languages</label>
+                            <input type="text" id="studentLanguages" value="English, Tamil, Hindi">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Extended Editable Content -->
+                <div class="form-group">
+                    <label>Core Technical Skills</label>
+                    <input type="text" id="studentSkills" value="Java, Python, SQL">
+                </div>
+
+                <div class="form-group">
+                    <label>Professional Experience</label>
+                    <input type="text" id="studentExperience" value="Fresher (No prior experience)">
+                </div>
+
+                <div class="form-group">
+                    <label>Academic Portfolio Projects</label>
+                    <textarea id="studentProjects">1. Customer Sentiment Analysis using Big Data, Python Libraries and Hadoop&#10;2. Student Website creation using HTML, CSS and JavaScript</textarea>
+                </div>
+
+                <!-- Resume Document Selector Container -->
+                <div class="upload-row">
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label style="color:#1e3a8a;">Select Resume to Upload (PDF/Word)</label>
+                        <input type="file" id="studentResume" accept=".pdf,.doc,.docx" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn">Update & Verify Profile Records</button>
+            </form>
+
+            <!-- Dynamic Logging Output Table Component -->
+            <div class="table-container">
+                <table id="studentTable">
+                    <thead>
+                        <tr>
+                            <th>Reg No.</th>
+                            <th>Name & Stream</th>
+                            <th>Technical Core</th>
+                            <th>Resume Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Log logs generated here upon submission click -->
+                    </tbody>
+                </table>
+            </div>
+
+            <button class="btn logout-btn" onclick="switchScreen('loginScreen')">Secure Sign Out</button>
+        </div>
+
+    </div>
+
+    <!-- Frontend Interactive Logic Script Engine -->
+    <script>
+        function switchScreen(screenId) {
+            document.querySelectorAll('.form-screen').forEach(screen => {
+                screen.classList.remove('active');
+            });
+            document.getElementById(screenId).classList.add('active');
+        }
+
+        function handleLogin(event) {
+            event.preventDefault();
+            switchScreen('dashboardScreen');
+        }
+
+        function handleRegister(event) {
+            event.preventDefault();
+            alert('Registration details verified for system logs.');
+            switchScreen('loginScreen');
+        }
+
+        // Monitors form triggers to extract values dynamically typed by the user
+        function handleUpload(event) {
+            event.preventDefault();
+
+            // Dynamic evaluation of editable content values
+            const name = document.getElementById('studentName').value;
+            const roll = document.getElementById('rollNumber').value;
+            const course = document.getElementById('studentCourse').value;
+            const skills = document.getElementById('studentSkills').value;
+            
+            // Extract the filename string data safely
+            const resumeInput = document.getElementById('studentResume');
+            const fileName = resumeInput.files && resumeInput.files.length > 0 ? resumeInput.files.name : "Attachment.pdf";
+
+            // Grab and clear previous logging lines to ensure fresh record visibility 
+            const tableBody = document.getElementById('studentTable').getElementsByTagName('tbody')[0];
+            tableBody.innerHTML = "";
+            
+            // Generate a fresh tracking row inside the log table layout
+            const newRow = tableBody.insertRow();
+
+            // Populate the generated row columns using the inputs typed above
+            newRow.insertCell(0).innerHTML = `<b>${roll}</b>`;
+            newRow.insertCell(1).innerHTML = `${name}<br><small style="color:#64748b; font-weight: 600;">${course}</small>`;
+            newRow.insertCell(2).innerText = skills;
+            
+            const fileCell = newRow.insertCell(3);
+            fileCell.innerHTML = `<span class="file-status">📄 ${fileName}</span><br><small style="color:#10b981; font-weight:600;">✓ Saved to grid</small>`;
+
+            alert("Website entry compiled with updated values!");
+        }
+    </script>
+</body>
+</html>
